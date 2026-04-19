@@ -1,0 +1,31 @@
+// Countdown Logic
+const countdown = () => {
+    // Set her birthday date here (Year, Month - 1, Day)
+    const birthday = new Date('2026-05-20').getTime(); 
+    const now = new Date().getTime();
+    const diff = birthday - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+    document.getElementById('days').innerText = days;
+    document.getElementById('hours').innerText = hours;
+};
+
+setInterval(countdown, 1000);
+
+// Random Wish Logic
+const wishes = [
+    "To the most amazing 19-year-old I know!",
+    "Cheers to more adventures and late-night snacks.",
+    "May your year be as beautiful as your smile.",
+    "Happy Birthday! Let's make this your best year yet."
+];
+
+const wishBtn = document.getElementById('wishBtn');
+const wishDisplay = document.getElementById('wishDisplay');
+
+wishBtn.addEventListener('click', () => {
+    const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+    wishDisplay.innerText = randomWish;
+});
